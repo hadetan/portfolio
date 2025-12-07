@@ -177,14 +177,6 @@ export default function LabPage() {
               >
                 Email me
               </a>
-              <Link
-                href="https://github.com/hadetan"
-                target="_blank"
-                rel="noreferrer"
-                className={`${buttonBase} border border-white/40 text-white hover:border-white`}
-              >
-                Message on GitHub
-              </Link>
             </div>
           </div>
         </Reveal>
