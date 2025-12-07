@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
+import { Reveal } from "@/components/reveal";
 
 const buttonBase =
   "inline-flex min-w-[180px] items-center justify-center rounded-full px-6 py-3 text-sm font-semibold text-center transition";
@@ -63,29 +64,32 @@ const principles = [
 export default function LabPage() {
   return (
     <PageShell>
-      <section className="space-y-6">
-        <p className="text-sm font-semibold uppercase tracking-[0.35em] text-slate-400">
-          Stack & philosophy
-        </p>
-        <h1 className="text-4xl font-semibold leading-tight text-white sm:text-5xl">
-          The lab is where I sharpen tools and write down how I work.
-        </h1>
-        <p className="max-w-3xl text-lg text-slate-300">
-          I care about building durable systems React interfaces that feel considered, Supabase
-          backends with scripts and tests, and automation that catches mistakes before users do.
-        </p>
+      <section>
+        <Reveal className="space-y-6">
+          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-slate-400">
+            Stack & philosophy
+          </p>
+          <h1 className="text-4xl font-semibold leading-tight text-white sm:text-5xl">
+            The lab is where I sharpen tools and write down how I work.
+          </h1>
+          <p className="max-w-3xl text-lg text-slate-300">
+            I care about building durable systems React interfaces that feel considered, Supabase
+            backends with scripts and tests, and automation that catches mistakes before users do.
+          </p>
+        </Reveal>
       </section>
 
       <section className="mt-16 space-y-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <Reveal className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-3xl font-semibold text-white">Core stack</h2>
           <p className="text-sm text-slate-400">Stacks pulled straight from active repos.</p>
-        </div>
+        </Reveal>
         <div className="grid gap-6 md:grid-cols-3">
-          {stackGroups.map((group) => (
-            <div
+          {stackGroups.map((group, index) => (
+            <Reveal
               key={group.title}
-              className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6"
+              className="floating-card rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6"
+              delay={index * 70}
             >
               <p className="text-xs font-semibold uppercase tracking-[0.35em] text-slate-400">
                 {group.title}
@@ -98,53 +102,55 @@ export default function LabPage() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="mt-24 space-y-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <Reveal className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-3xl font-semibold text-white">Systems in practice</h2>
           <p className="text-sm text-slate-400">
             What powers FoodSport, Giknew, and automation projects behind the scenes.
           </p>
-        </div>
+        </Reveal>
         <div className="grid gap-6 md:grid-cols-2">
-          {systems.map((system) => (
-            <div
+          {systems.map((system, index) => (
+            <Reveal
               key={system.title}
-              className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6"
+              className="floating-card rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6"
+              delay={index * 80}
             >
               <h3 className="text-xl font-semibold text-white">{system.title}</h3>
               <p className="mt-3 text-sm text-slate-300">{system.detail}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="mt-24 space-y-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <Reveal className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-3xl font-semibold text-white">Working principles</h2>
           <p className="text-sm text-slate-400">
             Inspired by the same mindset captured in my GitHub profile README.
           </p>
-        </div>
+        </Reveal>
         <div className="grid gap-6 md:grid-cols-3">
-          {principles.map((principle) => (
-            <div
+          {principles.map((principle, index) => (
+            <Reveal
               key={principle.title}
-              className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6"
+              className="floating-card rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6"
+              delay={index * 70}
             >
               <h3 className="text-xl font-semibold text-white">{principle.title}</h3>
               <p className="mt-3 text-sm text-slate-300">{principle.detail}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="mt-24">
-        <div className="rounded-3xl border border-slate-600/60 bg-gradient-to-br from-slate-900/80 via-sky-900/20 to-slate-900/80 p-10">
+        <Reveal className="rounded-3xl border border-slate-600/60 bg-gradient-to-br from-slate-900/80 via-sky-900/20 to-slate-900/80 p-10" delay={140}>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.35em] text-slate-400">
@@ -181,7 +187,7 @@ export default function LabPage() {
               </Link>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </PageShell>
   );

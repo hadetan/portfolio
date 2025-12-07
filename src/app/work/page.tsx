@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
+import { Reveal } from "@/components/reveal";
 
 const buttonBase =
   "inline-flex min-w-[180px] items-center justify-center rounded-full px-6 py-3 text-sm font-semibold text-center transition";
@@ -78,24 +79,28 @@ const projects = [
 export default function WorkPage() {
   return (
     <PageShell>
-      <section className="space-y-6">
-        <p className="text-sm font-semibold uppercase tracking-[0.35em] text-slate-400">
-          Selected work
-        </p>
-        <h1 className="text-4xl font-semibold leading-tight text-white sm:text-5xl">
-          Real projects, real constraints.
-        </h1>
-        <p className="max-w-3xl text-lg text-slate-300">
-          I stay embedded from specifying data models to polishing admin panels because full-stack
-          empathy produces calmer launches. These are the builds I{"'"}ve put my name on recently.
-        </p>
+      <section>
+        <Reveal className="space-y-6">
+          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-slate-400">
+            Selected work
+          </p>
+          <h1 className="text-4xl font-semibold leading-tight text-white sm:text-5xl">
+            Real projects, real constraints.
+          </h1>
+          <p className="max-w-3xl text-lg text-slate-300">
+            I stay embedded from specifying data models to polishing admin panels because full-stack
+            empathy produces calmer launches. These are the builds I{"'"}ve put my name on recently.
+          </p>
+        </Reveal>
       </section>
 
       <section className="mt-16 space-y-10">
-        {projects.map((project) => (
-          <article
+        {projects.map((project, index) => (
+          <Reveal
             key={project.name}
-            className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-8 shadow-[0_25px_80px_rgba(15,118,255,0.08)]"
+            as="article"
+            className="floating-card rounded-3xl border border-[var(--border)] bg-[var(--card)] p-8 shadow-[0_25px_80px_rgba(15,118,255,0.08)]"
+            delay={index * 80}
           >
             <div className="flex flex-col gap-2 border-b border-white/5 pb-6 md:flex-row md:items-center md:justify-between">
               <div>
@@ -125,12 +130,12 @@ export default function WorkPage() {
                 </li>
               ))}
             </ul>
-          </article>
+          </Reveal>
         ))}
       </section>
 
       <section className="mt-20">
-        <div className="rounded-3xl border border-slate-600/60 bg-gradient-to-br from-slate-900/80 via-sky-900/20 to-slate-900/80 p-10">
+        <Reveal className="rounded-3xl border border-slate-600/60 bg-gradient-to-br from-slate-900/80 via-sky-900/20 to-slate-900/80 p-10" delay={120}>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.35em] text-slate-400">
@@ -154,7 +159,7 @@ export default function WorkPage() {
               </a>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </PageShell>
   );

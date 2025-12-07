@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
+import { Reveal } from "@/components/reveal";
 
 const buttonBase =
   "inline-flex min-w-[180px] items-center justify-center rounded-full px-6 py-3 text-sm font-semibold text-center transition";
@@ -82,7 +83,7 @@ export default function Home() {
   return (
     <PageShell>
       <header className="space-y-10">
-        <div className="space-y-6">
+        <Reveal className="space-y-6">
           <p className="text-sm font-semibold uppercase tracking-[0.35em] text-slate-400">
             Full stack web developer
           </p>
@@ -94,49 +95,51 @@ export default function Home() {
             teams can move faster.
           </p>
           <div className="flex flex-wrap gap-4 text-sm">
-              <Link
-                className={`${buttonBase} bg-white text-slate-900 shadow-lg shadow-sky-500/20 hover:-translate-y-0.5`}
-                href="/work"
-              >
-                See the work
-              </Link>
-              <Link
-                className={`${buttonBase} border border-slate-600 text-slate-200 hover:border-sky-400 hover:text-white`}
-                href="https://github.com/hadetan"
-                target="_blank"
-                rel="noreferrer"
+            <Link
+              className={`${buttonBase} bg-white text-slate-900 shadow-lg shadow-sky-500/20 hover:-translate-y-0.5`}
+              href="/work"
+            >
+              See the work
+            </Link>
+            <Link
+              className={`${buttonBase} border border-slate-600 text-slate-200 hover:border-sky-400 hover:text-white`}
+              href="https://github.com/hadetan"
+              target="_blank"
+              rel="noreferrer"
             >
               GitHub profile
             </Link>
           </div>
-        </div>
+        </Reveal>
 
         <div className="grid gap-6 lg:grid-cols-3">
-          {heroHighlights.map((item) => (
-            <div
+          {heroHighlights.map((item, index) => (
+            <Reveal
               key={item.label}
-              className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-2xl shadow-slate-900/30"
+              className="floating-card rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-2xl shadow-slate-900/30"
+              delay={index * 80}
             >
               <p className="text-[0.8rem] uppercase tracking-[0.3em] text-slate-500">
                 {item.label}
               </p>
               <p className="mt-3 text-lg font-semibold text-white">{item.value}</p>
               <p className="mt-2 text-sm text-slate-400">{item.detail}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </header>
 
       <section className="mt-20 space-y-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <Reveal className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-3xl font-semibold text-white">Now shipping</h2>
           <p className="text-sm text-slate-400">Hands-on work that is active this year.</p>
-        </div>
+        </Reveal>
         <div className="grid gap-6 md:grid-cols-2">
-          {nowItems.map((item) => (
-            <div
+          {nowItems.map((item, index) => (
+            <Reveal
               key={item.title}
-              className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6"
+              className="floating-card rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6"
+              delay={index * 90}
             >
               <div className="flex items-center justify-between">
                 <h3 className="text-xl font-semibold text-white">{item.title}</h3>
@@ -156,43 +159,45 @@ export default function Home() {
                   </Link>
                 ))}
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="mt-24 space-y-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <Reveal className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-3xl font-semibold text-white">Where I add the most value</h2>
           <Link href="/work" className="text-sm font-medium text-sky-300 hover:text-white">
             Dive into project breakdowns
           </Link>
-        </div>
+        </Reveal>
         <div className="grid gap-6 md:grid-cols-3">
-          {valueProps.map((prop) => (
-            <div
+          {valueProps.map((prop, index) => (
+            <Reveal
               key={prop.title}
-              className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6"
+              className="floating-card rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6"
+              delay={index * 60}
             >
               <h3 className="text-xl font-semibold text-white">{prop.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-300">{prop.detail}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="mt-24 space-y-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <Reveal className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-3xl font-semibold text-white">Playground & experiments</h2>
           <p className="text-sm text-slate-400">
             Keeping desktop, automation, and messaging muscles sharp.
           </p>
-        </div>
+        </Reveal>
         <div className="grid gap-6 md:grid-cols-3">
-          {experiments.map((exp) => (
-            <div
+          {experiments.map((exp, index) => (
+            <Reveal
               key={exp.title}
-              className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6"
+              className="floating-card rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6"
+              delay={index * 70}
             >
               <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Lab note</p>
               <h3 className="mt-2 text-xl font-semibold text-white">{exp.title}</h3>
@@ -207,13 +212,13 @@ export default function Home() {
                   {exp.link.label}
                 </Link>
               ) : null}
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="mt-24">
-        <div className="rounded-3xl border border-slate-600/60 bg-gradient-to-br from-slate-900/80 via-sky-900/20 to-slate-900/80 p-10">
+        <Reveal className="rounded-3xl border border-slate-600/60 bg-gradient-to-br from-slate-900/80 via-sky-900/20 to-slate-900/80 p-10" delay={100}>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.35em] text-slate-400">
@@ -241,7 +246,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </PageShell>
   );

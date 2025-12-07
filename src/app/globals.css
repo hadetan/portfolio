@@ -7,6 +7,7 @@
   --muted: #94a3b8;
   --card: rgba(2, 6, 23, 0.75);
   --border: rgba(148, 163, 184, 0.35);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -37,4 +38,113 @@ body {
 ::selection {
   background: rgba(34, 211, 238, 0.3);
   color: var(--foreground);
+}
+
+@keyframes glowOrbit {
+  0% {
+    transform: translate3d(-10%, -15%, 0) scale(0.9) rotate(0deg);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(5%, 10%, 0) scale(1) rotate(8deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(-5%, 20%, 0) scale(1.05) rotate(-6deg);
+    opacity: 0.6;
+  }
+}
+
+@keyframes slowPulse {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0.4;
+  }
+}
+
+.pulse-glow {
+  animation: slowPulse 14s ease-in-out infinite alternate;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  filter: blur(8px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out),
+    filter 0.8s var(--ease-out);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.glow-orbit {
+  pointer-events: none;
+  position: absolute;
+  inset: auto;
+  width: 32rem;
+  height: 32rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.35), transparent 60%);
+  filter: blur(24px);
+  animation: glowOrbit 24s ease-in-out infinite alternate;
+}
+
+.glow-orbit--accent {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.28), transparent 60%);
+  animation-duration: 28s;
+  animation-delay: 3s;
+}
+
+.nav-pulse::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0.6), rgba(129, 140, 248, 0.8));
+  border-radius: 999px;
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition: opacity 0.4s var(--ease-out), transform 0.5s var(--ease-out);
+}
+
+.nav-pulse.nav-pulse--active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.nav-pulse:hover::after {
+  opacity: 0.75;
+  transform: scaleX(0.9);
+}
+
+.floating-card {
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+}
+
+.floating-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 80px rgba(15, 118, 255, 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-visible,
+  .glow-orbit,
+  .nav-pulse::after,
+  .floating-card,
+  .floating-card:hover,
+  .pulse-glow {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
 }

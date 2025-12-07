@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Hadetan - Software Developer",
+  title: "Aquib - Software Developer",
   description:
     "Software developer focused on React, Vite, Next.js, Supabase, PostgreSQL, MongoDB, and Docker - currently building FoodSport.",
 };
